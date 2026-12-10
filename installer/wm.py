@@ -27,7 +27,7 @@ def resolve_wms(choice: str) -> list[str]:
         wms = [wm for wm in WM_FEATURE if have(wm)]
     if not wms:
         picked = choose(
-            "Which window manager should Zenith be set up for?", [*WM_FEATURE, "all"]
+            "Which window manager should VYRN be set up for?", [*WM_FEATURE, "all"]
         )
         if picked:
             wms = list(WM_FEATURE) if picked == "all" else [picked]
@@ -35,7 +35,7 @@ def resolve_wms(choice: str) -> list[str]:
 
 
 CONFLICT_FIX = (
-    "rebind the key in zenith-shell settings (Keybindings tab) or remove it from "
+    "rebind the key in vyrn-shell settings (Keybindings tab) or remove it from "
     "your window manager config, then reload the window manager"
 )
 
@@ -60,7 +60,7 @@ def report_keybinding_conflicts(wms: list[str]) -> int:
             [
                 *conflict_lines(found),
                 "",
-                "Zenith's launcher or other shortcuts may not work until this is fixed.",
+                "VYRN's launcher or other shortcuts may not work until this is fixed.",
             ],
             RED,
         )

@@ -1,5 +1,5 @@
-# bash completion for zenith-shell
-_zenith_shell() {
+# bash completion for vyrn-shell
+_vyrn_shell() {
     local cur=${COMP_WORDS[COMP_CWORD]} prev=${COMP_WORDS[COMP_CWORD-1]}
     local seen=" ${COMP_WORDS[*]:1:COMP_CWORD-1} " subcommand="" word opts
 
@@ -50,4 +50,4 @@ _zenith_shell() {
     esac
     COMPREPLY=($(compgen -W "$opts --help" -- "$cur"))
 }
-complete -F _zenith_shell zenith-shell
+complete -F _vyrn_shell vyrn-shell

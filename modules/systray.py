@@ -60,7 +60,7 @@ class NotificationIndicator(Box):
                 name="systray-notif-btn",
                 child=self.overlay,
                 on_clicked=lambda: exec_shell_command_async(
-                    'fabric-cli exec zenith "top_pill.toggle_notification()"'
+                    'fabric-cli exec vyrn "top_pill.toggle_notification()"'
                 ),
             )
         )

@@ -2,13 +2,13 @@ import os
 from pathlib import Path
 
 
-SHELL_NAME = "zenith-shell"
+SHELL_NAME = "vyrn-shell"
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 
 HOME = Path.home()
 DATA_HOME = Path(os.environ.get("XDG_DATA_HOME", HOME / ".local" / "share"))
 CONFIG_HOME = Path(os.environ.get("XDG_CONFIG_HOME", HOME / ".config"))
-INSTALL_DIR = Path(os.environ.get("ZENITH_DIR", DATA_HOME / SHELL_NAME))
+INSTALL_DIR = Path(os.environ.get("VYRN_DIR", DATA_HOME / SHELL_NAME))
 VENV_DIR = INSTALL_DIR / ".venv"
 VENDOR_DIR = INSTALL_DIR / "vendors"
 BIN_DIR = HOME / ".local" / "bin"
@@ -30,21 +30,21 @@ ZSH_COMPLETION_DIR = DATA_HOME / "zsh" / "site-functions"
 _COMPLETION_SOURCES = ASSETS_DIR / "completions"
 COMPLETIONS = {
     "bash": (
-        _COMPLETION_SOURCES / "zenith-shell.bash",
+        _COMPLETION_SOURCES / "vyrn-shell.bash",
         DATA_HOME / "bash-completion" / "completions" / SHELL_NAME,
     ),
     "zsh": (
-        _COMPLETION_SOURCES / "_zenith-shell",
+        _COMPLETION_SOURCES / "_vyrn-shell",
         ZSH_COMPLETION_DIR / f"_{SHELL_NAME}",
     ),
     "fish": (
-        _COMPLETION_SOURCES / "zenith-shell.fish",
+        _COMPLETION_SOURCES / "vyrn-shell.fish",
         CONFIG_HOME / "fish" / "completions" / f"{SHELL_NAME}.fish",
     ),
 }
 
 
-# the running shell's process title, main.py sets it to zenith-shell too
+# the running shell's process title, main.py sets it to vyrn-shell too
 SHELL_PROCESS = f"^{SHELL_NAME}( |$)"
 
 

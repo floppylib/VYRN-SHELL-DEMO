@@ -45,7 +45,7 @@ from .tabs import (
     ThemeTab,
     SystemTab,
     AboutTab,
-    zenith_version,
+    vyrn_version,
 )
 from .tabs.navigation import ShortcutButton
 
@@ -345,11 +345,11 @@ class SettingsWindow(Window):
                         VariableIconLabel(
                             icon_text=icons.material.info.symbol(), font_size=16
                         ),
-                        Label(label=zenith_version()),
+                        Label(label=vyrn_version()),
                     ],
                 ),
                 h_align="start",
-                tooltip_text="About Zenith",
+                tooltip_text="About VYRN",
                 on_clicked=lambda b: self._on_tab_clicked(about_id),
             )
         )
@@ -577,7 +577,7 @@ class SettingsWindow(Window):
                         "-u",
                         "critical",
                         "-a",
-                        "Zenith Settings",
+                        "VYRN Settings",
                         "Keybinding conflict",
                         (
                             "Settings were saved, but a key is also used by your window "
@@ -587,7 +587,7 @@ class SettingsWindow(Window):
                 )
                 return
             exec_shell_command_async(
-                "notify-send -a 'Zenith Settings' 'Settings saved' 'Restart zenith-shell to apply changes.'"
+                "notify-send -a 'VYRN Settings' 'Settings saved' 'Restart vyrn-shell to apply changes.'"
             )
             self.on_close(None)
 
@@ -602,7 +602,7 @@ class SettingsWindow(Window):
                     "-u",
                     "critical",
                     "-a",
-                    "Zenith Settings",
+                    "VYRN Settings",
                     "Duplicate keybindings",
                     body,
                 ]
@@ -614,7 +614,7 @@ class SettingsWindow(Window):
                 [
                     "notify-send",
                     "-a",
-                    "Zenith Settings",
+                    "VYRN Settings",
                     "Settings not saved",
                     GLib.markup_escape_text(str(e)),
                 ]

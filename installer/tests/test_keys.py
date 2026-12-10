@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 # loading the config saves it, keep that away from the real one
 if "config.config" not in sys.modules:
-    os.environ["HOME"] = tempfile.mkdtemp(prefix="zenith-test-home-")
+    os.environ["HOME"] = tempfile.mkdtemp(prefix="vyrn-test-home-")
     os.environ.pop("XDG_CONFIG_HOME", None)
     atexit.register(shutil.rmtree, os.environ["HOME"], True)
 

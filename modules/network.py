@@ -110,7 +110,7 @@ class BaseDialog(Gtk.Dialog):
                 [
                     "notify-send",
                     "-a",
-                    "Zenith Network",
+                    "VYRN Network",
                     title,
                     GLib.markup_escape_text(message),
                 ]

@@ -3,11 +3,11 @@
 # WARNING: Matugen needs to be compiled with the `update-informer` feature for this to work.
 version_check = false
 
-[templates.zenith_dark]
+[templates.vyrn_dark]
 input_path = "./templates/colors.dark.css"
 output_path = "../../data/shell/colors.dark.css"
 
-[templates.zenith_light]
+[templates.vyrn_light]
 input_path = "./templates/colors.light.css"
 output_path = "../../data/shell/colors.light.css"
 

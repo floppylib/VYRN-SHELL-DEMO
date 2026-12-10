@@ -59,7 +59,7 @@ def cmd_doctor(args, backend) -> int:
         else:
             lines.append(f"{mark(wm not in unconfigured)} {wm} autostart")
             if wm in legacy:
-                lines.append(f"{mark(False)} {wm} config has old Zenith lines")
+                lines.append(f"{mark(False)} {wm} config has old VYRN lines")
             lines.append(f"{mark(wm not in conflicts)} {wm} keybindings")
             lines += [
                 f"    {DIM}{line}{NC}" for line in conflict_lines(conflicts.get(wm, []))
@@ -70,10 +70,10 @@ def cmd_doctor(args, backend) -> int:
     if not all(setup_checks.values()):
         fixes.append(f"{INSTALL_DIR}/installer/install.sh --wm {target}")
     elif plan.needs_work or unconfigured or legacy:
-        fixes.append(f"zenith-shell setup sync --wm {target}")
+        fixes.append(f"vyrn-shell setup sync --wm {target}")
     if not_installed:
         fixes.append(
-            f"install {' and '.join(not_installed)}, then: zenith-shell setup sync --wm {target}"
+            f"install {' and '.join(not_installed)}, then: vyrn-shell setup sync --wm {target}"
         )
     if conflicts:
         fixes.append(CONFLICT_FIX)

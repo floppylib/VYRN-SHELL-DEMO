@@ -60,7 +60,7 @@ class Banner(Revealer):
         self.message = Label(
             name="banner-message",
             h_align="start",
-            line_wrap="word",  # word-char splits zenith-shell at its hyphen
+            line_wrap="word",  # word-char splits vyrn-shell at its hyphen
             ellipsization="end",
             max_chars_width=self.MESSAGE_MAX_CHARS,
         )
@@ -196,7 +196,7 @@ class UpdateBanner(Banner):
             lambda _, title: self.announce(
                 "Update available",
                 f"{GLib.markup_escape_text(title)}\n"
-                "Run <b>zenith-shell setup update</b> to get it",
+                "Run <b>vyrn-shell setup update</b> to get it",
             ),
         )
 

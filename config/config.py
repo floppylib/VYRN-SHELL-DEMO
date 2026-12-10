@@ -33,7 +33,7 @@ DEFAULTS = {
         "NOTIFICATION_SECONDS": 5,
         "UPDATE_CHECK": True,
         "VERTICAL": False,
-        "LOCKSCREEN": "zenith",
+        "LOCKSCREEN": "vyrn",
         "BRIGHTNESS_DEV": "auto",
         "IGNORED_PLAYERS": ["playerctld", "kdeconnect", "plasma-browser-integration"],
     },
@@ -300,7 +300,7 @@ class ConfigManager(Service):
                 self._notify(
                     "config.json could not be read",
                     (
-                        f"{e}\n\nZenith is using default settings. Your file "
+                        f"{e}\n\nVYRN is using default settings. Your file "
                         "is untouched; fix it and restart the shell."
                     ),
                 )
@@ -314,7 +314,7 @@ class ConfigManager(Service):
             logger.info(f"Loaded {CONFIG_FILE}")
 
         # every path needs resolved bindings, or the generated i3/sway
-        # config ends up with no Zenith keybindings at all
+        # config ends up with no VYRN keybindings at all
         hydrate_binding_config(self._data.setdefault("bindings", {}))
         self.resolved_bindings = build_resolved_binding_instances(
             self._data["bindings"]
@@ -435,7 +435,7 @@ class ConfigManager(Service):
                     "-u",
                     "critical",
                     "-a",
-                    "Zenith Config",
+                    "VYRN Config",
                     summary,
                     # notification bodies are markup
                     GLib.markup_escape_text(body),

@@ -34,7 +34,7 @@ from wm.detect import CONFIG_FILES
 
 
 def scan_wm_configs() -> list[Path]:
-    """Files in the WM configs that mention zenith or link into the install dir.
+    """Files in the WM configs that mention vyrn or link into the install dir.
     These belong to the user: we list them for manual cleanup and never delete them."""
     found: list[Path] = []
     install = Path(os.path.realpath(INSTALL_DIR))
@@ -51,8 +51,8 @@ def scan_wm_configs() -> list[Path]:
                     continue
                 try:
                     if path.stat().st_size < 1_000_000 and (
-                        "zenith" in name.lower()
-                        or "zenith" in path.read_text(errors="ignore").lower()
+                        "vyrn" in name.lower()
+                        or "vyrn" in path.read_text(errors="ignore").lower()
                     ):
                         found.append(path)
                 except OSError:
@@ -85,7 +85,7 @@ def remove_tree(path: Path) -> None:
         and (resolved / "installer" / "main.py").is_file()
     )
     if not (is_install_dir or path.name == SHELL_NAME):
-        raise InstallError(f"Refusing to remove {path}: not a Zenith Shell directory.")
+        raise InstallError(f"Refusing to remove {path}: not a VYRN Shell directory.")
     try:
         shutil.rmtree(path)
     except PermissionError:  # e.g. files left root-owned by `sudo ninja install`
@@ -130,7 +130,7 @@ def cmd_uninstall(args, backend) -> int:
             default=False,
         )
 
-    lines = [f"{dot} stop running Zenith Shell processes"]
+    lines = [f"{dot} stop running VYRN Shell processes"]
     if INSTALL_DIR.is_symlink():
         lines.append(f"{dot} delete the {INSTALL_DIR} symlink (its target is kept)")
     else:
@@ -165,7 +165,7 @@ def cmd_uninstall(args, backend) -> int:
     keep_config = not CONFIG_DIR.exists() or confirm(
         f"Keep your settings and agenda ({CONFIG_DIR})?", default=True
     )
-    if not confirm("Uninstall Zenith Shell now?", default=False):
+    if not confirm("Uninstall VYRN Shell now?", default=False):
         info("Aborted.")
         return 1
 
@@ -187,14 +187,14 @@ def cmd_uninstall(args, backend) -> int:
         if have("fc-cache"):
             run(["fc-cache", "-f"], check=False, label="Updating font cache")
 
-    steps = [("Stopping Zenith Shell", stop_processes)]
+    steps = [("Stopping VYRN Shell", stop_processes)]
     # needs vendors/, so before the install dir goes
     if purge and built:
         steps.append(("Removing source-built tools", remove_built_tools))
     steps += [
         ("Removing launchers", remove_launchers),
         ("Removing fonts", remove_fonts),
-        ("Removing Zenith Shell", lambda: remove_tree(INSTALL_DIR)),
+        ("Removing VYRN Shell", lambda: remove_tree(INSTALL_DIR)),
     ]
     if not keep_config:
         steps.append(
@@ -213,7 +213,7 @@ def cmd_uninstall(args, backend) -> int:
         fn()
 
     print()
-    ok("Zenith Shell has been removed.")
+    ok("VYRN Shell has been removed.")
     if keep_config and config.exists():
         info(f"Your settings and agenda are kept in {config}.")
     if mentions:
@@ -222,7 +222,7 @@ def cmd_uninstall(args, backend) -> int:
             [str(p) for p in mentions]
             + [
                 "",
-                "Remove the lines that mention zenith (include / exec / bindsym),",
+                "Remove the lines that mention vyrn (include / exec / bindsym),",
                 "and any symlinks into the old install directory.",
             ],
             YELLOW,

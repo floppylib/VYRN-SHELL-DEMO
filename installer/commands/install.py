@@ -159,7 +159,7 @@ def cmd_install_or_sync(args, backend, command: str) -> int:
     started = time.time()
     if command in ("sync", "update") and not INSTALL_DIR.exists():
         raise InstallError(
-            "Zenith Shell is not installed yet. Run `install.sh` first."
+            "VYRN Shell is not installed yet. Run `install.sh` first."
         )
 
     wms = resolve_wms(args.wm)
@@ -173,7 +173,7 @@ def cmd_install_or_sync(args, backend, command: str) -> int:
         print(f"{BLUE}{LOGO}{NC}", end="")
     suffix = " (dry run)" if args.dry_run else ""
     panel(
-        f"Zenith Shell: {command}{suffix}",
+        f"VYRN Shell: {command}{suffix}",
         [
             f"Distro  : {backend.pretty}",
             f"WM(s)   : {', '.join(wms)}",
@@ -224,12 +224,12 @@ def cmd_install_or_sync(args, backend, command: str) -> int:
     show_plan(plan, backend, configure)
     for wm in not_installed:
         warn(
-            f"{wm} is not installed, so its config was skipped. Install it, then run: zenith-shell setup sync --wm {wm}"
+            f"{wm} is not installed, so its config was skipped. Install it, then run: vyrn-shell setup sync --wm {wm}"
         )
     for wm in configure:
         if wm not in editable and not has_autostart(wm):
             warn(
-                f"Your {wm} config doesn't load Zenith's config. To fix it, run: zenith-shell setup sync --wm {wm}"
+                f"Your {wm} config doesn't load VYRN's config. To fix it, run: vyrn-shell setup sync --wm {wm}"
             )
 
     if command == "sync" and not plan.needs_work and not configure:
@@ -241,8 +241,8 @@ def cmd_install_or_sync(args, backend, command: str) -> int:
         return 0
     if command == "install" and shell_running():
         warn(
-            "Zenith Shell is running. A full install replaces its code and Python packages, so "
-            "restart it afterwards: zenith-shell restart"
+            "VYRN Shell is running. A full install replaces its code and Python packages, so "
+            "restart it afterwards: vyrn-shell restart"
         )
     # update already asked before pulling
     if command != "update" and not confirm("Continue?"):
@@ -266,14 +266,14 @@ def cmd_install_or_sync(args, backend, command: str) -> int:
         ok(f"Updated {state.get('update_from', '?')} -> {state.get('update_to', '?')}")
         update_state(pending_update=None)
     if command == "install":
-        print(f"To start, run: {BOLD}zenith-shell{NC}, or restart your session.")
+        print(f"To start, run: {BOLD}vyrn-shell{NC}, or restart your session.")
     if shell_running():
         info(
-            f"Zenith Shell is still running the old components. Apply the changes with: {BOLD}zenith-shell restart{NC}"
+            f"VYRN Shell is still running the old components. Apply the changes with: {BOLD}vyrn-shell restart{NC}"
         )
     if command != "update":
         notices(plan)
-        info(f"Switched window manager later? Run: {BOLD}zenith-shell setup sync{NC}")
+        info(f"Switched window manager later? Run: {BOLD}vyrn-shell setup sync{NC}")
     return report_keybinding_conflicts(wms)
 
 

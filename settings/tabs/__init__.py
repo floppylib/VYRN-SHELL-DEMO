@@ -5,7 +5,7 @@ from .shapes import ShapesTab
 from .i3 import I3Tab
 from .theme import ThemeTab
 from .system import SystemTab
-from .about import AboutTab, zenith_version
+from .about import AboutTab, vyrn_version
 
 __all__ = [
     "AboutTab",
@@ -18,5 +18,5 @@ __all__ = [
     "ShapesTab",
     "SystemTab",
     "ThemeTab",
-    "zenith_version",
+    "vyrn_version",
 ]

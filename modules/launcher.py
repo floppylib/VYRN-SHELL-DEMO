@@ -77,7 +77,7 @@ class AppLauncher(Box):
             "keywords": ["clipboard", "history", "copy", "paste"],
         },
         {
-            "title": "Zenith Settings",
+            "title": "VYRN Settings",
             "cmd": ":s",
             "id": AppCommands.SETTINGS,
             "icon": icons.material.settings,

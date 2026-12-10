@@ -52,7 +52,7 @@ class SystemTab(BaseWidget):
         self.container.connect("get-child-position", self._place_location_panel)
 
     def _create_general_section(self):
-        lockers = [("zenith", "zenith-lock")]
+        lockers = [("vyrn", "vyrn-lock")]
         if locker := get_available_external_locker():
             lockers.append((locker, locker))
 

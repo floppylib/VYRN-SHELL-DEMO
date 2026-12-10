@@ -10,7 +10,7 @@ from gi.repository import Gtk, Gdk, Rsvg  # type: ignore
 
 from config.info import ROOT_DIR
 
-LOGO_PATH = ROOT_DIR / "svg" / "zenith-logo.svg"
+LOGO_PATH = ROOT_DIR / "svg" / "vyrn-logo.svg"
 TRANSPARENT = "rgba(0,0,0,0)"
 
 
@@ -22,8 +22,8 @@ def _css_color(rgba: Gdk.RGBA) -> str:
 @lru_cache(maxsize=8)
 def _themed_handle(background: str, foreground: str) -> Rsvg.Handle:
     style = (
-        f"<style>.zenith-bg{{fill:{background}}}.zenith-fg{{fill:{foreground}}}"
-        f".zenith-stroke{{stroke:{foreground}}}</style>"
+        f"<style>.vyrn-bg{{fill:{background}}}.vyrn-fg{{fill:{foreground}}}"
+        f".vyrn-stroke{{stroke:{foreground}}}</style>"
     )
     svg = re.sub(
         r"<style>.*?</style>", style, LOGO_PATH.read_text(), count=1, flags=re.DOTALL
@@ -31,9 +31,9 @@ def _themed_handle(background: str, foreground: str) -> Rsvg.Handle:
     return Rsvg.Handle.new_from_data(svg.encode())
 
 
-class ZenithLogo(Gtk.DrawingArea):
+class VyrnLogo(Gtk.DrawingArea):
     def __init__(self, size: int = 128, **kwargs):
-        super().__init__(name="zenith-logo", **kwargs)
+        super().__init__(name="vyrn-logo", **kwargs)
         self.set_size_request(size, size)
         self.connect("style-updated", lambda *_: self.queue_draw())
 

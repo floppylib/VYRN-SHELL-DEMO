@@ -13,11 +13,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 # keep the writers away from the live session
-LIVE_SESSION_VARS = ("SWAYSOCK", "I3SOCK", "HYPRLAND_INSTANCE_SIGNATURE", "ZENITH_BOOTSTRAP_WM")
+LIVE_SESSION_VARS = ("SWAYSOCK", "I3SOCK", "HYPRLAND_INSTANCE_SIGNATURE", "VYRN_BOOTSTRAP_WM")
 for name in LIVE_SESSION_VARS:
     os.environ.pop(name, None)
 if "config.config" not in sys.modules:
-    os.environ["HOME"] = tempfile.mkdtemp(prefix="zenith-test-home-")
+    os.environ["HOME"] = tempfile.mkdtemp(prefix="vyrn-test-home-")
     atexit.register(shutil.rmtree, os.environ["HOME"], True)
 
 from loguru import logger
@@ -30,13 +30,13 @@ from wm.legacy import HEADER as LEGACY_HEADER
 
 from installer.commands import steps, install
 
-I3_HOOK = "include zenith.d/*.conf"
-HYPR_START = 'hl.on("hyprland.start", function() hl.exec_cmd("zenith-shell") end)'
-HYPR_REQUIRE = 'pcall(require, "zenith")'
+I3_HOOK = "include vyrn.d/*.conf"
+HYPR_START = 'hl.on("hyprland.start", function() hl.exec_cmd("vyrn-shell") end)'
+HYPR_REQUIRE = 'pcall(require, "vyrn")'
 # what v0.4 appended to hyprland.lua
 HYPR_V04_HOOKS = (
-    f"\n-- zenith startup\n{HYPR_START}\n"
-    f"\n-- zenith keybinds, gaps, borders and rules, put your overrides below\n{HYPR_REQUIRE}\n"
+    f"\n-- vyrn startup\n{HYPR_START}\n"
+    f"\n-- vyrn keybinds, gaps, borders and rules, put your overrides below\n{HYPR_REQUIRE}\n"
 )
 IS_ROOT = os.geteuid() == 0
 
@@ -103,7 +103,7 @@ class I3ConfigTests(TempHome):
                 wm.bootstrap(can_edit_user_wm_config=True)
                 self.assertEqual(
                     wm.config_path.read_text(),
-                    "set $mod Mod4\n\n# Zenith Shell\ninclude zenith.d/*.conf\n",
+                    "set $mod Mod4\n\n# VYRN Shell\ninclude vyrn.d/*.conf\n",
                 )
                 self.assertTrue(has_autostart(wm.name))
 
@@ -138,17 +138,17 @@ class I3ConfigTests(TempHome):
                 old_dir.mkdir()
                 for name in ("keybinds.conf", "general.conf", "borders.conf"):
                     (old_dir / name).write_text(f"{LEGACY_HEADER}\nstuff\n")
-                user_bind = "bindsym $mod+x exec zenith-shell settings"
+                user_bind = "bindsym $mod+x exec vyrn-shell settings"
                 wm.config_path.write_text(
                     f"set $mod Mod4\n{user_bind}\n"
                     f"# globbing all .conf in /conf.d\ninclude {old_dir}/*.conf\n"
-                    f"\n# zenith startup\nexec {wm.exec_flags} zenith-shell\n"
+                    f"\n# vyrn startup\nexec {wm.exec_flags} vyrn-shell\n"
                 )
                 self.assertFalse(has_autostart(wm.name))
                 wm.bootstrap(can_edit_user_wm_config=True)
                 self.assertEqual(
                     wm.config_path.read_text(),
-                    f"set $mod Mod4\n{user_bind}\n\n# Zenith Shell\n{I3_HOOK}\n",
+                    f"set $mod Mod4\n{user_bind}\n\n# VYRN Shell\n{I3_HOOK}\n",
                 )
                 self.assertFalse(old_dir.exists())
 
@@ -158,15 +158,15 @@ class I3ConfigTests(TempHome):
         old_dir.mkdir()
         (old_dir / "keybinds.conf").write_text(f"{LEGACY_HEADER}\n")
         wm.config_path.write_text(
-            f"set $mod Mod4\n\n# Zenith Shell\n{I3_HOOK}\n"
-            f"\n# zenith startup\nexec --no-startup-id zenith-shell\n"
+            f"set $mod Mod4\n\n# VYRN Shell\n{I3_HOOK}\n"
+            f"\n# vyrn startup\nexec --no-startup-id vyrn-shell\n"
             f"# globbing all .conf in /conf.d\ninclude {old_dir}/*.conf\n"
         )
         self.assertTrue(has_autostart(wm.name))
         self.assertTrue(needs_sync(wm.name))
         wm.bootstrap(can_edit_user_wm_config=True)
         self.assertEqual(
-            wm.config_path.read_text(), f"set $mod Mod4\n\n# Zenith Shell\n{I3_HOOK}\n"
+            wm.config_path.read_text(), f"set $mod Mod4\n\n# VYRN Shell\n{I3_HOOK}\n"
         )
         self.assertFalse(old_dir.exists())
         self.assertFalse(needs_sync(wm.name))
@@ -185,26 +185,26 @@ class I3ConfigTests(TempHome):
 
     def test_migration_handles_a_removed_blank_line(self):
         wm = self.make_wm(I3WM)
-        wm.config_path.write_text("set $mod Mod4\n# zenith startup\nexec --no-startup-id zenith-shell\n")
+        wm.config_path.write_text("set $mod Mod4\n# vyrn startup\nexec --no-startup-id vyrn-shell\n")
         wm.bootstrap(can_edit_user_wm_config=True)
-        self.assertEqual(wm.config_path.read_text(), f"set $mod Mod4\n\n# Zenith Shell\n{I3_HOOK}\n")
+        self.assertEqual(wm.config_path.read_text(), f"set $mod Mod4\n\n# VYRN Shell\n{I3_HOOK}\n")
 
     def test_autostart_steps_aside_for_the_users_own_exec(self):
         wm = self.make_wm(I3WM)
         wm.config_path.write_text("set $mod Mod4\n")
         wm.write_autostart()
-        self.assertTrue(wm.autostart_conf.read_text().endswith("\nexec --no-startup-id zenith-shell\n"))
-        wm.config_path.write_text("set $mod Mod4\nexec --no-startup-id zenith-shell\n")
+        self.assertTrue(wm.autostart_conf.read_text().endswith("\nexec --no-startup-id vyrn-shell\n"))
+        wm.config_path.write_text("set $mod Mod4\nexec --no-startup-id vyrn-shell\n")
         wm.write_autostart()
-        self.assertTrue(wm.autostart_conf.read_text().endswith("\n# exec --no-startup-id zenith-shell\n"))
+        self.assertTrue(wm.autostart_conf.read_text().endswith("\n# exec --no-startup-id vyrn-shell\n"))
 
     def test_has_autostart_only_counts_an_active_include(self):
         wm = self.make_wm(I3WM)
         cases = {
             f"{I3_HOOK}\n": True,
-            "  include ~/.config/i3/zenith.d/*.conf\n": True,
+            "  include ~/.config/i3/vyrn.d/*.conf\n": True,
             f"# {I3_HOOK}\n": False,
-            "exec --no-startup-id zenith-shell\n": False,
+            "exec --no-startup-id vyrn-shell\n": False,
         }
         for text, expected in cases.items():
             with self.subTest(text=text):
@@ -221,7 +221,7 @@ class I3ConfigTests(TempHome):
         self.assertTrue(wm.keybinds_conf.is_file())
 
     @unittest.skipIf(IS_ROOT, "root can write read-only dirs")
-    def test_unwritable_zenith_d_does_not_raise(self):
+    def test_unwritable_vyrn_d_does_not_raise(self):
         wm = self.make_wm(I3WM)
         wm.glob_dir.mkdir()
         self.make_read_only(wm.glob_dir)
@@ -236,7 +236,7 @@ class HyprlandConfigTests(TempHome):
         self.assertFalse(wm.config_path.exists())
         self.assertTrue(wm.generated_path.is_file())
 
-    def test_startup_creates_the_hypr_dir_for_zenith_lua(self):
+    def test_startup_creates_the_hypr_dir_for_vyrn_lua(self):
         wm = HyprlandWM()
         wm.write_keybinds()
         self.assertTrue(wm.generated_path.is_file())
@@ -254,7 +254,7 @@ class HyprlandConfigTests(TempHome):
         wm.config_path.write_text("-- mine")
         wm.bootstrap(can_edit_user_wm_config=True)
         self.assertEqual(
-            wm.config_path.read_text(), f"-- mine\n\n-- Zenith Shell\n{HYPR_REQUIRE}\n"
+            wm.config_path.read_text(), f"-- mine\n\n-- VYRN Shell\n{HYPR_REQUIRE}\n"
         )
         self.assertEqual(count_active(wm.generated_path.read_text(), HYPR_START), 1)
         self.assertTrue(has_autostart(wm.name))
@@ -264,7 +264,7 @@ class HyprlandConfigTests(TempHome):
         cases = {
             "fresh": ("-- mine\n", True),
             "commented": (f"-- mine\n-- {HYPR_REQUIRE}\n", True),
-            "hooked": (f"-- mine\n\n-- Zenith Shell\n{HYPR_REQUIRE}\n", False),
+            "hooked": (f"-- mine\n\n-- VYRN Shell\n{HYPR_REQUIRE}\n", False),
         }
         for label, (text, changes) in cases.items():
             with self.subTest(case=label):
@@ -286,7 +286,7 @@ class HyprlandConfigTests(TempHome):
         wm.bootstrap(can_edit_user_wm_config=True)
         self.assertEqual(
             wm.config_path.read_text(),
-            f"-- mine\n\n-- Zenith Shell\n{HYPR_REQUIRE}\n-- my override\n",
+            f"-- mine\n\n-- VYRN Shell\n{HYPR_REQUIRE}\n-- my override\n",
         )
         self.assertEqual(count_active(wm.generated_path.read_text(), HYPR_START), 1)
         self.assertFalse(needs_sync(wm.name))
@@ -294,14 +294,14 @@ class HyprlandConfigTests(TempHome):
     def test_migration_keeps_the_require_where_the_user_moved_it(self):
         wm = self.make_wm(HyprlandWM)
         wm.config_path.write_text(
-            "-- zenith keybinds, gaps, borders and rules\n"
+            "-- vyrn keybinds, gaps, borders and rules\n"
             f"{HYPR_REQUIRE}\n-- my override\n"
-            f"-- zenith startup\n{HYPR_START}\n"
+            f"-- vyrn startup\n{HYPR_START}\n"
         )
         wm.bootstrap(can_edit_user_wm_config=True)
         self.assertEqual(
             wm.config_path.read_text(),
-            f"-- Zenith Shell\n{HYPR_REQUIRE}\n-- my override\n",
+            f"-- VYRN Shell\n{HYPR_REQUIRE}\n-- my override\n",
         )
 
     def test_update_may_edit_a_v0_4_hyprland_config(self):
@@ -317,7 +317,7 @@ class HyprlandConfigTests(TempHome):
 
     def test_autostart_steps_aside_for_the_users_own_exec(self):
         wm = self.make_wm(HyprlandWM)
-        own = 'hl.on("hyprland.start", function() hl.exec_cmd("uwsm app -- zenith-shell") end)'
+        own = 'hl.on("hyprland.start", function() hl.exec_cmd("uwsm app -- vyrn-shell") end)'
         wm.config_path.write_text(f"{own}\n{HYPR_REQUIRE}\n")
         self.run_startup(wm)
         generated = wm.generated_path.read_text()
@@ -334,7 +334,7 @@ class HyprlandConfigTests(TempHome):
         wm = self.make_wm(HyprlandWM)
         cases = {
             f"{HYPR_REQUIRE}\n": True,
-            'require("zenith")\n': True,
+            'require("vyrn")\n': True,
             f"-- {HYPR_REQUIRE}\n": False,
             f"{HYPR_START}\n": False,
         }
@@ -358,7 +358,7 @@ class InstallerHandoffTests(TempHome):
         with mock.patch.object(steps, "run") as run:
             steps.step_bootstrap(["i3", "sway"], editable_wms=["sway"])
         flags = {
-            call.kwargs["env"]["ZENITH_BOOTSTRAP_WM"]: "--edit-user-wm-config"
+            call.kwargs["env"]["VYRN_BOOTSTRAP_WM"]: "--edit-user-wm-config"
             in [str(part) for part in call.args[0]]
             for call in run.call_args_list
         }
@@ -402,7 +402,7 @@ class InstallerHandoffTests(TempHome):
             for key, value in os.environ.items()
             if key not in LIVE_SESSION_VARS
         }
-        env.update(HOME=str(self.home), PYTHONPATH=str(ROOT), ZENITH_BOOTSTRAP_WM="i3")
+        env.update(HOME=str(self.home), PYTHONPATH=str(ROOT), VYRN_BOOTSTRAP_WM="i3")
 
         def bootstrap(*flags):
             subprocess.run(
@@ -415,7 +415,7 @@ class InstallerHandoffTests(TempHome):
 
         bootstrap()
         self.assertEqual(config.read_text(), "set $mod Mod4\n")
-        self.assertTrue((config.parent / "zenith.d/keybinds.conf").is_file())
+        self.assertTrue((config.parent / "vyrn.d/keybinds.conf").is_file())
         bootstrap("--edit-user-wm-config")
         self.assertEqual(count_active(config.read_text(), I3_HOOK), 1)
 

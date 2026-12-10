@@ -33,7 +33,7 @@ def cmd_update(args, backend) -> int:
         )
     suffix = " (dry run)" if args.dry_run else ""
     panel(
-        f"Zenith Shell: update{suffix}",
+        f"VYRN Shell: update{suffix}",
         [
             f"Checkout : {INSTALL_DIR}",
             f"Tracking : {upstream}",
@@ -103,7 +103,7 @@ def cmd_update(args, backend) -> int:
         return 0
     if shell_running():
         info(
-            "Zenith Shell is running; restart it after the update: zenith-shell restart"
+            "VYRN Shell is running; restart it after the update: vyrn-shell restart"
         )
     if not confirm("Update now?"):
         info("Aborted.")

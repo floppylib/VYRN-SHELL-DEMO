@@ -6,7 +6,7 @@ from wm import get_wm
 
 
 def bootstrap(runtime: bool = False, can_edit_user_wm_config: bool = False):
-    # zenith owned paths (ConfigManager does it auto during init)
+    # vyrn owned paths (ConfigManager does it auto during init)
     config._ensure_directories()
 
     # no reload during install

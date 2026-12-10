@@ -8,7 +8,7 @@ running() { pgrep -f "$PROCESS" >/dev/null; }
 
 start_shell() {
     if running; then
-        echo "zenith-shell is already running (use: zenith-shell restart)"
+        echo "vyrn-shell is already running (use: vyrn-shell restart)"
         return 0
     fi
     "@VENV@/bin/python" main.py &
@@ -29,7 +29,7 @@ case "${1:-}" in
         start_shell
         ;;
     stop)
-        stop_shell || echo "zenith-shell is not running"
+        stop_shell || echo "vyrn-shell is not running"
         ;;
     restart)
         stop_shell
@@ -37,34 +37,34 @@ case "${1:-}" in
         ;;
     status)
         if pids=$(pgrep -f "$PROCESS"); then
-            echo "zenith-shell is running (pid ${pids//$'\n'/, })"
+            echo "vyrn-shell is running (pid ${pids//$'\n'/, })"
         else
-            echo "zenith-shell is not running"
+            echo "vyrn-shell is not running"
             exit 1
         fi
         ;;
     -h|--help|help)
         cat <<'EOF'
 Usage:
-    zenith-shell [start]          start the shell
-    zenith-shell stop             stop the shell
-    zenith-shell restart          restart the shell
-    zenith-shell status           show whether the shell is running
-    zenith-shell lock [-f]        lock the screen (-f: return once locked)
-    zenith-shell settings         open the settings window
-    zenith-shell game-mode [on|off|toggle]
+    vyrn-shell [start]          start the shell
+    vyrn-shell stop             stop the shell
+    vyrn-shell restart          restart the shell
+    vyrn-shell status           show whether the shell is running
+    vyrn-shell lock [-f]        lock the screen (-f: return once locked)
+    vyrn-shell settings         open the settings window
+    vyrn-shell game-mode [on|off|toggle]
                                   strip the eye candy for games (default: toggle)
-    zenith-shell setup <cmd>      install | sync | update | doctor | uninstall | logs
-                                  (zenith-shell setup --help for details)
-    zenith-shell -V, --version    show the installed version
-    zenith-shell -h, --help       show this message
+    vyrn-shell setup <cmd>      install | sync | update | doctor | uninstall | logs
+                                  (vyrn-shell setup --help for details)
+    vyrn-shell -V, --version    show the installed version
+    vyrn-shell -h, --help       show this message
 EOF
         ;;
     -V|--version)
         version=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' version.json 2>/dev/null)
         name=$(sed -n 's/.*"name": *"\([^"]*\)".*/\1/p' version.json 2>/dev/null)
         commit=$(git rev-parse --short HEAD 2>/dev/null)
-        echo "zenith-shell ${version:-unknown}${name:+ $name}${commit:+ ($commit)}"
+        echo "vyrn-shell ${version:-unknown}${name:+ $name}${commit:+ ($commit)}"
         ;;
     lock)
         # foreground + exec: xss-lock and swayidle -w watch this process,
@@ -81,27 +81,27 @@ EOF
             off) call="set_enabled(False)" ;;
             toggle) call="toggle()" ;;
             *)
-                echo "Usage: zenith-shell game-mode [on|off|toggle]" >&2
+                echo "Usage: vyrn-shell game-mode [on|off|toggle]" >&2
                 exit 2
                 ;;
         esac
         # fabric-cli exits 0 even when the call raises, its output is the error
-        out=$(fabric-cli exec zenith "__import__('services.game_mode', fromlist=['_']).GameModeService().$call")
+        out=$(fabric-cli exec vyrn "__import__('services.game_mode', fromlist=['_']).GameModeService().$call")
         [[ -z $out ]] || { echo "$out" >&2; exit 1; }
         ;;
     setup)
         shift
-        export ZENITH_PROG="zenith-shell setup"
-        export ZENITH_DIR="@INSTALL_DIR@"
+        export VYRN_PROG="vyrn-shell setup"
+        export VYRN_DIR="@INSTALL_DIR@"
         py="@VENV@/bin/python"
         "$py" -c '' 2>/dev/null || py=python3
         exec "$py" installer/main.py "$@"
         ;;
     *)
-        echo "zenith-shell: unknown command '$1'" >&2
+        echo "vyrn-shell: unknown command '$1'" >&2
         match=$(python3 -c 'import difflib, sys; print(*difflib.get_close_matches(sys.argv[1], sys.argv[2:], 1))' "$1" "${COMMANDS[@]}" 2>/dev/null)
-        [[ -z "$match" ]] || echo "Did you mean: zenith-shell $match" >&2
-        echo "See: zenith-shell --help" >&2
+        [[ -z "$match" ]] || echo "Did you mean: vyrn-shell $match" >&2
+        echo "See: vyrn-shell --help" >&2
         exit 2
         ;;
 esac

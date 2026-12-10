@@ -78,8 +78,8 @@ class CompletionTests(unittest.TestCase):
     def complete(self, *words: str) -> list[str]:
         script = (
             f'source "{COMPLETIONS["bash"][0]}"\n'
-            'COMP_WORDS=(zenith-shell "$@"); COMP_CWORD=$(( $# ))\n'
-            'COMPREPLY=(); _zenith_shell; printf "%s\\n" "${COMPREPLY[@]}"\n'
+            'COMP_WORDS=(vyrn-shell "$@"); COMP_CWORD=$(( $# ))\n'
+            'COMPREPLY=(); _vyrn_shell; printf "%s\\n" "${COMPREPLY[@]}"\n'
         )
         out = subprocess.run(
             ["bash", "-c", script, "bash", *words],
@@ -138,9 +138,9 @@ class LauncherTests(unittest.TestCase):
         ):
             self.stub(self.bin / name, body)
         self.stub(
-            self.venv_bin / "python", 'echo "python $* dir=$ZENITH_DIR" >> "$CALLS"'
+            self.venv_bin / "python", 'echo "python $* dir=$VYRN_DIR" >> "$CALLS"'
         )
-        self.launcher = self.root / "zenith-shell"
+        self.launcher = self.root / "vyrn-shell"
         self.launcher.write_text(
             LAUNCHER.replace("@INSTALL_DIR@", str(self.root))
             .replace("@VENV@", str(self.root / "venv"))
@@ -175,7 +175,7 @@ class LauncherTests(unittest.TestCase):
     def test_unknown_word_does_not_start_the_shell(self):
         result, calls = self.run_launcher("statsu")
         self.assertEqual(result.returncode, 2)
-        self.assertIn("zenith-shell status", result.stderr)
+        self.assertIn("vyrn-shell status", result.stderr)
         self.assertNotIn("python", calls)
 
     def test_start_is_refused_while_running(self):
@@ -219,25 +219,25 @@ class WmConflictTests(unittest.TestCase):
     def test_i3_output_is_deduplicated_and_keeps_modifiers(self):
         output = (
             "ERROR: Duplicate keybinding in config file:\n"
-            '  state mask 0x41 with keysym n, command "exec zenith-bar"\n'
+            '  state mask 0x41 with keysym n, command "exec vyrn-bar"\n'
             "ERROR: Duplicate keybinding in config file:\n"
-            '  state mask 0x41 with keysym n, command "exec zenith-bar"\n'
+            '  state mask 0x41 with keysym n, command "exec vyrn-bar"\n'
         )
         conflicts = parse_i3_output(output)
         self.assertEqual(len(conflicts), 1)
         self.assertEqual(conflicts[0].key, "Shift+Mod4+n")
-        self.assertEqual(conflicts[0].commands, ("exec zenith-bar",))
+        self.assertEqual(conflicts[0].commands, ("exec vyrn-bar",))
 
     def test_sway_output_names_both_commands(self):
         output = (
             "[INFO] [sway/commands/bind.c:287] Overwriting binding 'Mod4+d' "
-            "for device '*' to `exec zenith-open` from `exec dmenu_run`\n"
+            "for device '*' to `exec vyrn-open` from `exec dmenu_run`\n"
         )
         conflicts = parse_sway_output(output)
         self.assertEqual(conflicts[0].key, "Mod4+d")
-        self.assertEqual(conflicts[0].commands, ("exec zenith-open", "exec dmenu_run"))
+        self.assertEqual(conflicts[0].commands, ("exec vyrn-open", "exec dmenu_run"))
 
-    def test_hyprland_only_reports_keys_zenith_shares(self):
+    def test_hyprland_only_reports_keys_vyrn_shares(self):
         def bind(key, mask=64, description="", **kinds):
             return {
                 "modmask": mask,
@@ -251,11 +251,11 @@ class WmConflictTests(unittest.TestCase):
 
         output = json.dumps(
             [
-                bind("d", description="exec zenith open"),
+                bind("d", description="exec vyrn open"),
                 bind("D"),
-                bind("p", description="exec zenith power"),
+                bind("p", description="exec vyrn power"),
                 bind("p", release=True),
-                bind("n", description="exec zenith notifs"),
+                bind("n", description="exec vyrn notifs"),
                 bind("n", mask=65),
                 bind("x"),
                 bind("x"),
@@ -263,7 +263,7 @@ class WmConflictTests(unittest.TestCase):
         )
         conflicts = parse_hyprland_binds(output)
         self.assertEqual([c.key for c in conflicts], ["SUPER+d"])
-        self.assertEqual(conflicts[0].commands, ("exec zenith open", "exec_cmd"))
+        self.assertEqual(conflicts[0].commands, ("exec vyrn open", "exec_cmd"))
         self.assertEqual(parse_hyprland_binds("Couldn't connect"), [])
 
     def test_real_wms_follow_includes_and_ignore_modifier_order(self):

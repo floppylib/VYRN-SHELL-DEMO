@@ -70,7 +70,7 @@ def parse_hyprland_binds(output: str) -> list[KeybindingConflict]:
     conflicts = []
     for (mask, key, *_), commands in by_key.items():
         # sharing a key is fine in hyprland, unless one of them is ours
-        if len(commands) < 2 or not any("zenith" in c for c in commands):
+        if len(commands) < 2 or not any("vyrn" in c for c in commands):
             continue
         modifiers = [name for bit, name in HYPRLAND_MODIFIERS.items() if mask & bit]
         conflicts.append(

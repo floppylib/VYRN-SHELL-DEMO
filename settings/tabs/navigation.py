@@ -408,7 +408,7 @@ class LauncherTab(BaseWidget, SectionBuilderMixin):
                 "icon": icons.material.content_copy.symbol(),
             },
             {
-                "module": "Zenith Settings",
+                "module": "VYRN Settings",
                 "text": ":s",
                 "icon": icons.material.settings.symbol(),
             },

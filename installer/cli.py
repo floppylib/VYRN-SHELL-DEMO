@@ -16,8 +16,8 @@ from installer.wm import WM_FEATURE
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog=os.environ.get("ZENITH_PROG", "main.py"),
-        description="Zenith Shell installer",
+        prog=os.environ.get("VYRN_PROG", "main.py"),
+        description="VYRN Shell installer",
     )
     commands = parser.add_subparsers(
         dest="command", metavar="<command>", title="commands"
@@ -70,7 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
     add("doctor", "Check dependencies and setup", [wm])
     uninstall = add(
         "uninstall",
-        "Remove Zenith Shell (asks whether to keep your settings)",
+        "Remove VYRN Shell (asks whether to keep your settings)",
         [changes],
     )
     uninstall.add_argument(
@@ -113,7 +113,7 @@ def main() -> int:
     parser = build_parser()
     args = parser.parse_args(normalize_argv(sys.argv[1:], parser))
 
-    if args.command is None:  # bare `zenith-shell setup`
+    if args.command is None:  # bare `vyrn-shell setup`
         names = ["sync", "update", "doctor", "install", "uninstall", "logs"]
         picked = choose("What do you want to do?", names)
         if picked is None:

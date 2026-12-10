@@ -1,250 +1,115 @@
-<h3 align="center">
-  <img src="https://amansxcalibur.github.io/zenith-resources/reverse-bar/logos/all-logo.png" alt="Zenith Logo" width="60%"/>
-</h3>
+# VYRN Shell
 
-<div align="center">
-  <p>A SOSS shell for <b>i3wm</b>, <b>sway</b> (including <b>swayFX</b>) and <b>Hyprland</b>, crafted using <a href="https://github.com/Fabric-Development/fabric">fabric</a>.</p>
-</div>
-<div align="center">
-     <a href="https://ko-fi.com/amansxcalibur">
-          <img src="https://amansxcalibur.github.io/zenith-resources/reverse-bar/badges/kofi.svg">
-     </a>
-    <a href="https://discord.gg/j6uwk2f2Zv">
-          <img src="https://amansxcalibur.github.io/zenith-resources/reverse-bar/badges/discord.svg">
-     </a>
-     <br>
-     <sub>Donations through Ko-Fi are welcome!
-</div>
+A modular desktop shell for **i3**, **Sway/SwayFX**, and **Hyprland**, built with [Fabric](https://github.com/Fabric-Development/fabric).
 
----
+VYRN brings a cohesive desktop experience to lightweight window managers: a top bar, dock, dashboard, application launcher, notifications, media controls, clipboard history, wallpaper tools, quick settings, and a configurable settings application.
 
-I've had a **LOT** of fun working with fabric and building this. I hope you do too :)
+> **Development demo:** VYRN Shell is being developed as a rebranded and extended desktop-shell project. Interfaces, integrations, and packaging are still evolving.
 
-## Showcase
+## Supported window managers
 
-<table align="center">
-  <tr>
-    <td colspan="3"><img src="https://amansxcalibur.github.io/zenith-resources/reverse-bar/screenshots/v3/dashboard.png" alt="Zenith dashboard" /></td>
-  </tr>
-  <tr>
-    <td><img src="https://amansxcalibur.github.io/zenith-resources/reverse-bar/screenshots/v3/player.png" alt="Zenith media player" /></td>
-    <td><img src="https://amansxcalibur.github.io/zenith-resources/reverse-bar/screenshots/v3/wallpaper.png" alt="Zenith wallpaper picker" /></td>
-  </tr>
-</table>
+- **i3** (X11)
+- **Sway / SwayFX** (Wayland)
+- **Hyprland** (Wayland; version 0.55+ with a `hyprland.lua` configuration)
 
-### Lockscreen
+For i3, rounded corners, transparency, and compositor effects require **picom v12 or newer**.
 
-<img src="https://amansxcalibur.github.io/zenith-resources/reverse-bar/screenshots/v3/lockscreen.png" alt="Zenith lockscreen" />
+## Requirements
 
-## Installation
+- Linux
+- Python 3.10+
+- An i3, Sway/SwayFX, or supported Hyprland session
+- The installer will check and offer to install the required system dependencies.
 
-### Requirements
+## Install
 
-Zenith supports **Arch-based** and **Ubuntu/Debian-based** distributions with **i3wm**, **sway** or **Hyprland**. **Python 3.10+** is required.
-
-> [!IMPORTANT]
-> **i3 users:** Rounded corners, true transparency, and other compositor effects require **picom v12 or newer**. Without it, curves are drawn without anti-aliasing.
-
-> [!NOTE]
-> **Hyprland users:** Version 0.55 or newer with a `hyprland.lua` config is required. Zenith won't touch a `hyprland.conf`.
-
-### Install Zenith
+The installer supports Arch-based and Ubuntu/Debian-based distributions.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/amansxcalibur/zenith-shell/main/installer/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/main/installer/install.sh)
 ```
 
-<details>
-<summary>Want to inspect the installer before running it?</summary>
-
-Download the script and read it first:
+To inspect the installer first:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/amansxcalibur/zenith-shell/main/installer/install.sh
+curl -fsSLO https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/main/installer/install.sh
 less install.sh
 bash install.sh
 ```
 
-Or clone the repository and run the installer from there:
+Or clone the repository:
 
 ```bash
-git clone https://github.com/amansxcalibur/zenith-shell ~/.local/share/zenith-shell
-~/.local/share/zenith-shell/installer/install.sh
+git clone https://github.com/floppylib/VYRN-SHELL-DEMO.git ~/.local/share/vyrn-shell
+~/.local/share/vyrn-shell/installer/install.sh
 ```
-
-</details>
 
 ### Installer options
 
-| Option | Meaning |
+| Option | Description |
 | --- | --- |
-| `--wm i3\|sway\|hyprland\|all` | Set up a specific window manager. By default, the installer detects it. |
-| `--dry-run` | Run the checks and show the plan without making changes. |
-| `-y`, `--yes` | Skip prompts and accept installing missing prerequisites, such as Rust or Go. |
-| `-v`, `--verbose` | Show command output as it runs. |
+| `--wm i3\|sway\|hyprland\|all` | Set up a specific window manager. |
+| `--dry-run` | Show the installation plan without making changes. |
+| `-y`, `--yes` | Accept prompts and prerequisite installation. |
+| `-v`, `--verbose` | Show command output. |
 
-### Launch Zenith
+## Launch and commands
 
-```bash
-zenith-shell
-```
-
-Or just restart your session. If `zenith-shell` isn't found, add `~/.local/bin` to your `PATH` (`~/.zshrc` on zsh):
+Start the shell with:
 
 ```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
-source ~/.bashrc
+vyrn-shell
 ```
 
-> [!TIP]
-> **For best visual results on i3wm**: Start with the sample [`picom` configurations and GLSL shaders](https://github.com/amansxcalibur/zenith-shell/tree/main/config/picom).
+Useful commands:
 
-## Usage
-
-### Commands
-
-| Command | What it does |
+| Command | Description |
 | --- | --- |
-| `zenith-shell` | Start the shell. |
-| `zenith-shell stop` / `restart` / `status` | Stop, restart, or check the running shell. |
-| `zenith-shell settings` | Open the settings window. |
-| `zenith-shell lock` | Lock the screen. Works with `xss-lock` and `swayidle -w`. |
-| `zenith-shell --version` | Show the installed version. |
-| `zenith-shell setup update` | Update Zenith and install any new dependencies. |
-| `zenith-shell setup sync` | Install missing dependencies and set up a window manager. |
-| `zenith-shell setup doctor` | Check that everything is installed and set up. |
-| `zenith-shell setup logs` | Show the end of the installer log. |
-| `zenith-shell setup uninstall [--purge]` | Remove Zenith. See [Uninstalling](#uninstalling). |
+| `vyrn-shell` | Start VYRN Shell. |
+| `vyrn-shell stop\|restart\|status` | Control or inspect the running shell. |
+| `vyrn-shell settings` | Open VYRN Settings. |
+| `vyrn-shell lock` | Lock the screen. |
+| `vyrn-shell setup sync --wm i3\|sway\|hyprland` | Synchronize a window-manager configuration. |
+| `vyrn-shell setup doctor` | Check dependencies and setup. |
+| `vyrn-shell setup update` | Update the installation. |
+| `vyrn-shell setup uninstall` | Uninstall VYRN Shell. |
 
-Run `zenith-shell setup` for a menu. On zsh, add `fpath=(~/.local/share/zsh/site-functions $fpath)` to `~/.zshrc` before `compinit` for tab completion.
+Run `vyrn-shell setup` to open the installer menu.
 
-### Configuration
+## Configuration and themes
 
-Use `zenith-shell settings`, or edit `~/.config/zenith-shell/config.json` and restart the shell.
-
-### Custom themes
-
-Create a folder in `~/.config/zenith-shell/themes/` and add your colors as `light.css` and `dark.css`:
-
-```
-~/.config/zenith-shell/themes/
-└── my-theme/
-    ├── light.css
-    └── dark.css
-```
-
-Start from the [example theme](examples/theme). Once it's done, restart the shell and it'll be in the wallpaper selector under `custom`.
-
-### Theming other apps
-
-Zenith writes its colors for other apps to `~/.local/share/zenith-shell/data/`, one folder per app. Pick the ones you want and import them yourself, replacing `<you>` with your username:
-
-| File | Add to the top of | Line |
-| --- | --- | --- |
-| `gtk/gtk3.css` | `~/.config/gtk-3.0/gtk.css` | `@import url("file:///home/<you>/.local/share/zenith-shell/data/gtk/gtk3.css");` |
-| `gtk/gtk4.css` | `~/.config/gtk-4.0/gtk.css` | `@import url("file:///home/<you>/.local/share/zenith-shell/data/gtk/gtk4.css");` |
-| `foot/foot.ini` | `~/.config/foot/foot.ini` | `include=~/.local/share/zenith-shell/data/foot/foot.ini` |
-
-### Updating
+Open the settings application:
 
 ```bash
-zenith-shell setup update
+vyrn-shell settings
 ```
 
-If you've edited a file the update touches, it stops and tells you which.
+The main configuration file is:
 
-### Switching between window managers
-
-```bash
-zenith-shell setup sync --wm sway   # or i3, hyprland, all; detected if omitted
+```
+~/.config/vyrn-shell/config.json
 ```
 
-Installs what that window manager is missing and adds Zenith's keybindings and autostart to its config.
+Custom themes live in:
 
-### Uninstalling
-
-```bash
-zenith-shell setup uninstall           # keep tools built from source
-zenith-shell setup uninstall --purge   # also remove fabric-cli, gray, gtk-session-lock, matugen
+```
+~/.config/vyrn-shell/themes/<theme-name>/
+├── light.css
+└── dark.css
 ```
 
-Built tools are kept by default since other Fabric shells may use them. Decide on `--purge` up front, it can't be done later. You're asked whether to keep your config. System packages and your window manager config are never touched; what's left is printed for you to remove.
+VYRN also exports theme colors for supported applications under:
 
-## Troubleshooting
+```
+~/.local/share/vyrn-shell/data/
+```
 
-- **Missing dependencies:** Run `zenith-shell setup doctor` to see what's missing.
-- **Installer issues:** Check the full log at `~/.cache/zenith-shell/install.log`.
-- **Duplicate Zenith lines in your window manager config, or the shell starting twice:** Delete every Zenith line from your config (`$XDG_CONFIG_HOME/i3/config`, `sway/config` or `hypr/hyprland.lua`). These are the `Zenith Shell` / `zenith startup` comments, `include zenith.d/*.conf`, `pcall(require, "zenith")` and **ANY** `zenith-shell` startup line. Then run `zenith-shell setup sync --wm <your wm>` to add them back once.
-- **Conflicting keybindings:** Zenith never edits your existing bindings. If one of its keys is taken, the installer and the Keybindings tab in settings point it out. Rebind it with `zenith-shell settings` or remove it from your config, then reload your window manager.
+## Development
 
-## Dependencies and technical reference
+VYRN Shell is built on the Fabric desktop-shell framework and uses Python, GTK, and CSS. The codebase is organized into modules, services, settings, widgets, window-manager integrations, and installer components.
 
-The installer handles all of this. It's listed here if you'd rather set things up yourself.
+Please preserve the license and existing copyright notices when redistributing modified versions.
 
-### fabric ecosystem
+## License
 
-- [fabric](https://github.com/Fabric-Development/fabric) - shell framework (via `requirements.txt`)
-- [fabric-cli](https://github.com/Fabric-Development/fabric-cli) - CLI companion
-- [gray](https://github.com/Fabric-Development/gray) - system tray support
-
-### Utilities
-
-- `playerctl` - MPRIS control
-- `brightnessctl` - screen brightness control
-- `libnotify` - notifications
-
-### i3wm / X11
-
-- `feh` - wallpaper setter
-- `picom` - compositor (v12+)
-
-### sway, Hyprland / Wayland
-
-- `swaybg` - wallpaper setter
-- `wl-clipboard` - clipboard access
-- [gtk-layer-shell](https://github.com/wmww/gtk-layer-shell) - layer surfaces for the bar and dock
-- [gtk-session-lock](https://github.com/Cu3PO42/gtk-session-lock) - lockscreen (built from source on Ubuntu)
-
-### Themes and typography
-
-- [matugen](https://github.com/InioX/matugen)
-- [Roboto Flex](https://github.com/googlefonts/roboto-flex)
-- [Google Sans Flex](https://fonts.google.com/specimen/Google+Sans+Flex)
-- [Material Symbols](https://github.com/google/material-design-icons)
-
-### Python
-
-See `requirements.txt`.
-
-### Libraries and build tools
-
-- **Arch Linux:** `base-devel`, `git`, `curl`, `python`, `python-gobject`, `python-cairo`, `gtk3`, `libdbusmenu-gtk3`, `gobject-introspection`, `gnome-bluetooth-3.0`, `brightnessctl`, `playerctl`, `libnotify`, `libnm`, `librsvg`, `libpulse`, `bash-completion`, `meson`, `ninja`, `vala`
-  - i3: `feh`, `picom`
-  - sway, Hyprland: `swaybg`, `wl-clipboard`, `gtk-layer-shell`, `gtk-session-lock`
-- **Ubuntu / Debian:** `build-essential`, `pkg-config`, `git`, `curl`, `meson`, `ninja-build`, `valac`, `python3-dev`, `python3-venv`, `python3-pip`, `libcairo2-dev`, `libgirepository1.0-dev`, `libgtk-3-dev`, `libdbusmenu-gtk3-dev`, `gir1.2-playerctl-2.0`, `gir1.2-gnomebluetooth-3.0`, `gir1.2-nm-1.0`, `gir1.2-rsvg-2.0`, `pulseaudio-utils`, `bash-completion`, `brightnessctl`, `libnotify-bin`
-  - i3: `feh`, `picom`
-  - sway, Hyprland: `swaybg`, `wl-clipboard`, `gir1.2-gtklayershell-0.1`, `libgtk-layer-shell0`, plus `libwayland-dev`, `gobject-introspection` and `gtk-doc-tools` to build `gtk-session-lock`
-
-How the remaining tools are obtained depends on the distribution:
-
-- **Arch Linux:** `matugen-bin` and `fabric-cli-git` come from the AUR (via `paru`, `yay`, or a `yay` installation built by the installer if neither is present). Other Arch dependencies come from the official repositories; only `gray` is built from source.
-- **Ubuntu / Debian:** The following tools are built from source. Rust and Go are needed only if the corresponding tool is missing; the installer offers to install them if needed:
-  - `matugen` with `cargo` (requires Rust)
-  - `fabric-cli` with `meson` (requires Go)
-  - `gray` with `meson`
-  - `gtk-session-lock` with `meson` (sway and Hyprland only)
-
----
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <b> sᴜᴘᴘᴏʀᴛ ᴛʜᴇ ᴘʀᴏᴊᴇᴄᴛ ~ ᴅʀᴏᴘ ᴀ ⭐️ ᴏʀ ᴀ <a href="https://ko-fi.com/amansxcalibur">☕</a></b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <img style="border:0px;height:300px;" src="https://user-images.githubusercontent.com/74038190/212259366-1e33063f-1384-459b-9ea5-8ee5e25b63dc.jpg" border="0" alt="Heya!" />
-    </td>
-  </tr>
-</table>
+GNU Affero General Public License v3.0. See [LICENSE](LICENSE).

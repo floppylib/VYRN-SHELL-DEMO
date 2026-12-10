@@ -15,7 +15,7 @@ from config.info import IS_WAYLAND, ROOT_DIR
 from utils.cursor import add_hover_cursor
 
 from widgets.variable_font_label import VariableFontLabel, VariableIconLabel
-from widgets.zenith_logo import ZenithLogo
+from widgets.vyrn_logo import VyrnLogo
 
 from wm import get_wm
 
@@ -27,7 +27,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk  # type: ignore
 
-REPOSITORY_URL = "https://github.com/amansxcalibur/zenith-shell"
+REPOSITORY_URL = "https://github.com/floppylib/VYRN-SHELL-DEMO"
 TAGLINE = "A SOSS shell for i3wm, Sway and Hyprland, crafted using Fabric"
 UNRELEASED_VERSION = "v0.0.0"
 
@@ -64,14 +64,14 @@ def _version_info() -> dict:
     return info if isinstance(info, dict) else {}
 
 
-def zenith_version() -> str:
+def vyrn_version() -> str:
     version = _version_info().get("version")
     if not isinstance(version, str) or not version:
         return UNRELEASED_VERSION
     return version if version.startswith("v") else f"v{version}"
 
 
-def zenith_release_name() -> str | None:
+def vyrn_release_name() -> str | None:
     name = _version_info().get("name")
     return name if isinstance(name, str) and name else None
 
@@ -123,7 +123,7 @@ class AboutTab(BaseWidget):
             h_expand=True,
             children=[
                 VariableFontLabel(
-                    text="Zenith Shell", font_size=28, wght=600, h_align="start"
+                    text="VYRN Shell", font_size=28, wght=600, h_align="start"
                 ),
                 Label(
                     label=TAGLINE,
@@ -138,7 +138,7 @@ class AboutTab(BaseWidget):
                     children=Label(
                         name="about-version",
                         label=" · ".join(
-                            filter(None, [zenith_version(), zenith_release_name()])
+                            filter(None, [vyrn_version(), vyrn_release_name()])
                         ),
                         selectable=True,
                     ),
@@ -163,7 +163,7 @@ class AboutTab(BaseWidget):
             Box(
                 spacing=28,
                 children=[
-                    Box(v_align="center", children=ZenithLogo(size=210)),
+                    Box(v_align="center", children=VyrnLogo(size=210)),
                     summary,
                 ],
             )

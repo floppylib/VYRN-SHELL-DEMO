@@ -198,7 +198,7 @@ class WallpaperService(Service):
             if not swaybg_bin:
                 logger.error("'swaybg' binary not found.")
                 exec_shell_command_async(
-                    "notify-send -a 'Zenith Wallpaper' 'Wallpaper not applied' '\"swaybg\" not found.'"
+                    "notify-send -a 'VYRN Wallpaper' 'Wallpaper not applied' '\"swaybg\" not found.'"
                 )
                 return
 
@@ -218,7 +218,7 @@ class WallpaperService(Service):
             if not feh_bin:
                 logger.error("'feh' binary not found.")
                 exec_shell_command_async(
-                    "notify-send -a 'Zenith Wallpaper' 'Wallpaper not applied' '\"feh\" not found.'"
+                    "notify-send -a 'VYRN Wallpaper' 'Wallpaper not applied' '\"feh\" not found.'"
                 )
                 return
 

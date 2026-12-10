@@ -32,11 +32,11 @@ def detect_session() -> str | None:
     return None
 
 
-SHELL_EXEC = r"^\s*exec\w*\b.*\bzenith-shell\b"
+SHELL_EXEC = r"^\s*exec\w*\b.*\bvyrn-shell\b"
 # not the binds, those use hl.dsp
-HYPR_SHELL_EXEC = r"""^(?!\s*--).*\bhl\.exec_cmd\(\s*["'][^"']*\bzenith-shell["']"""
+HYPR_SHELL_EXEC = r"""^(?!\s*--).*\bhl\.exec_cmd\(\s*["'][^"']*\bvyrn-shell["']"""
 # require or pcall(require, ...)
-HYPR_REQUIRE = r"""^(?!\s*--).*\brequire\b\W*["']zenith["']"""
+HYPR_REQUIRE = r"""^(?!\s*--).*\brequire\b\W*["']vyrn["']"""
 
 
 def has_autostart(wm: str) -> bool:
@@ -45,7 +45,7 @@ def has_autostart(wm: str) -> bool:
     except OSError:
         return False
     # only our include counts, so legacy installs still get migrated
-    pattern = HYPR_REQUIRE if wm == "hyprland" else r"^\s*include\s+\S*zenith\.d/"
+    pattern = HYPR_REQUIRE if wm == "hyprland" else r"^\s*include\s+\S*vyrn\.d/"
     return re.search(pattern, text, re.MULTILINE) is not None
 
 
@@ -55,4 +55,4 @@ def needs_sync(wm: str) -> bool:
 
 def bootstrap_wm() -> str | None:
     # the installer sets this to write one WM's config from any session (see config.bootstrap)
-    return os.environ.get("ZENITH_BOOTSTRAP_WM")
+    return os.environ.get("VYRN_BOOTSTRAP_WM")

@@ -16,7 +16,7 @@ from pathlib import Path
 
 from loguru import logger
 
-APP_NAME = "zenith-lock"
+APP_NAME = "vyrn-lock"
 
 EXIT_UNLOCKED = 0
 EXIT_CRASHED = 1  # or anything else unknown, the locker gets respawned
@@ -25,11 +25,11 @@ EXIT_ALREADY_RUNNING = 4
 
 SLEEP_LOCK_ENV = "XSS_SLEEP_LOCK_FD"
 # -f: the locker writes one byte here once locked, then closes it
-READY_ENV = "ZENITH_LOCK_READY_FD"
+READY_ENV = "VYRN_LOCK_READY_FD"
 # how long `lock -f` waits for the lock before giving up (logind waits ~5s)
 READY_TIMEOUT_S = 10
 
-# give up on the zenith locker after this many crashes within the window
+# give up on the vyrn locker after this many crashes within the window
 MAX_CRASHES = 3
 CRASH_WINDOW_S = 30
 
@@ -68,7 +68,7 @@ def _take_sleep_lock_fd() -> int | None:
 def _notify(summary: str, body: str):
     if shutil.which("notify-send"):
         subprocess.Popen(
-            ["notify-send", "-u", "critical", "-a", "Zenith Lock", summary, body],
+            ["notify-send", "-u", "critical", "-a", "VYRN Lock", summary, body],
             start_new_session=True,
         )
 

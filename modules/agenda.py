@@ -975,7 +975,7 @@ class AgendaApp(Box):
                 "-u",
                 "critical",
                 "-a",
-                "Zenith Agenda",
+                "VYRN Agenda",
                 "Agenda not loaded",
                 body,
             ]

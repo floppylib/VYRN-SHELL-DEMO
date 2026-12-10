@@ -85,14 +85,14 @@ def normalize_path():
 # def load_gresources():
 #     # Behold over-engineer. All this to load a whopping 10kb worth imgs...
 #     # Maybe I should just stick with the css injection.
-#     resource_path = get_relative_path("zenith.gresource")
+#     resource_path = get_relative_path("vyrn.gresource")
 
 #     if not os.path.exists(resource_path):
 #         logger.error(
-#             "[Zenith] ERROR: GResource bundle not found:\n"
+#             "[VYRN] ERROR: GResource bundle not found:\n"
 #             f"  {resource_path}\n\n"
 #             "You probably forgot to run:\n"
-#             "  glib-compile-resources zenith.gresource.xml\n"
+#             "  glib-compile-resources vyrn.gresource.xml\n"
 #         )
 #         return False
 

@@ -7,8 +7,8 @@ LEVELS = ("TRACE", "DEBUG", "INFO", "SUCCESS", "WARNING", "ERROR", "CRITICAL")
 
 
 def setup_logging():
-    # ZENITH_LOG_LEVEL=DEBUG zenith-shell for the details
-    level = os.environ.get("ZENITH_LOG_LEVEL", "INFO").upper()
+    # VYRN_LOG_LEVEL=DEBUG vyrn-shell for the details
+    level = os.environ.get("VYRN_LOG_LEVEL", "INFO").upper()
     if level not in LEVELS:
         level = "INFO"
 

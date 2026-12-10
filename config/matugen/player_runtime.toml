@@ -3,7 +3,7 @@
 [config]
 version_check = false
 
-[templates.zenith_player]
+[templates.vyrn_player]
 input_path = "./templates/colors_runtime_player.json"
 output_path = '../../styles/stash/color.json'
 

@@ -2,10 +2,10 @@
 
 set -euo pipefail
 
-REPO_URL="${ZENITH_REPO:-https://github.com/amansxcalibur/zenith-shell.git}"
-INSTALL_DIR="${ZENITH_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/zenith-shell}"
-export ZENITH_DIR="$INSTALL_DIR"
-export ZENITH_PROG="install.sh"
+REPO_URL="${VYRN_REPO:-https://github.com/floppylib/VYRN-SHELL-DEMO.git}"
+INSTALL_DIR="${VYRN_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/vyrn-shell}"
+export VYRN_DIR="$INSTALL_DIR"
+export VYRN_PROG="install.sh"
 
 if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
     RED=$'\033[0;31m'; GREEN=$'\033[0;32m'; BLUE=$'\033[0;34m'
@@ -20,7 +20,7 @@ die()  { printf '%s✖%s %s\n' "$RED$BOLD" "$NC" "$*" >&2; exit 1; }
 
 usage() {
     cat <<'EOF'
-Zenith Shell installer
+VYRN Shell installer
 
 Usage: install.sh [command] [options]
 
@@ -30,7 +30,7 @@ Commands:
              (use this after switching window managers)
   update     Pull the latest version, then sync dependencies and re-apply setup
   doctor     Check dependencies and setup
-  uninstall  Remove Zenith Shell (asks whether to keep your config.json)
+  uninstall  Remove VYRN Shell (asks whether to keep your config.json)
   logs       Show the end of the installer log
 
 Options:
@@ -42,7 +42,7 @@ Options:
   -v, --verbose              Show command output as it runs
   -h, --help                 Show this help
 
-After installing, the same tool is available as:  zenith-shell setup <command> [options]
+After installing, the same tool is available as:  vyrn-shell setup <command> [options]
 EOF
 }
 
@@ -88,7 +88,7 @@ done
 if [[ -n "$COMMAND" && "$COMMAND" != install ]]; then
     check_python
     [[ -f "$INSTALL_DIR/installer/main.py" ]] \
-        || die "Zenith Shell is not installed ($INSTALL_DIR/installer/main.py not found). Run: install.sh"
+        || die "VYRN Shell is not installed ($INSTALL_DIR/installer/main.py not found). Run: install.sh"
     exec python3 "$INSTALL_DIR/installer/main.py" "$@"
 fi
 
@@ -141,13 +141,13 @@ check_python
 
 # repository
 if [[ -d "$INSTALL_DIR/.git" ]]; then
-    info "Updating Zenith Shell..."
+    info "Updating VYRN Shell..."
     git -C "$INSTALL_DIR" pull --ff-only --quiet \
         || warn "Could not fast-forward (local changes?). Continuing with the existing checkout."
 elif [[ -e "$INSTALL_DIR" ]]; then
     die "$INSTALL_DIR exists but is not a git checkout. Move it away and re-run."
 else
-    info "Cloning Zenith Shell..."
+    info "Cloning VYRN Shell..."
     mkdir -p "$(dirname "$INSTALL_DIR")"
     git clone --depth=1 "$REPO_URL" "$INSTALL_DIR" || die "git clone failed. Check your connection."
 fi

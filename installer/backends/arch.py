@@ -183,7 +183,7 @@ class ArchBackend(Backend):
             if have(helper):
                 return helper
         info("No AUR helper found. Building yay-bin.")
-        tmp = Path(tempfile.mkdtemp(prefix="zenith-yay-"))
+        tmp = Path(tempfile.mkdtemp(prefix="vyrn-yay-"))
         try:
             src = tmp / "yay-bin"
             run(

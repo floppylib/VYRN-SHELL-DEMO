@@ -338,8 +338,8 @@
   background-color: var(--glass-pane-raised);
 }
 
-.light.glass #zenith-logo,
-.light .glass #zenith-logo {
+.light.glass #vyrn-logo,
+.light .glass #vyrn-logo {
   color: transparent;
 }
 
@@ -755,7 +755,7 @@ menu.glass {
   background-color: var(--glass-tint);
 }
 
-.glass #zenith-logo {
+.glass #vyrn-logo {
   color: transparent;
 }
 

@@ -23,7 +23,7 @@ from wm.legacy import has_legacy_config
 
 FONTS = {
     "RobotoFlex.ttf": "https://raw.githubusercontent.com/googlefonts/roboto-flex/main/fonts/RobotoFlex%5BGRAD%2CXOPQ%2CXTRA%2CYOPQ%2CYTAS%2CYTDE%2CYTFI%2CYTLC%2CYTUC%2Copsz%2Cslnt%2Cwdth%2Cwght%5D.ttf",
-    "GoogleSansFlex.ttf": "https://raw.githubusercontent.com/amansxcalibur/zenith-resources/gh-pages/fonts/Google_Sans_Flex/GoogleSansFlex-VariableFont_GRAD%2CROND%2Copsz%2Cslnt%2Cwdth%2Cwght.ttf",
+    "GoogleSansFlex.ttf": "https://raw.githubusercontent.com/googlefonts/googlesans-flex/main/documentation/demo-fonts/GoogleSansFlex%5BGRAD%2CROND%2Copsz%2Cslnt%2Cwdth%2Cwght%5D-144B3.ttf",
     "MaterialSymbolsRounded.ttf": "https://raw.githubusercontent.com/google/material-design-icons/master/variablefont/MaterialSymbolsRounded%5BFILL%2CGRAD%2Copsz%2Cwght%5D.ttf",
 }
 
@@ -117,9 +117,9 @@ def step_launchers() -> None:
         .replace("@PROCESS@", SHELL_PROCESS)
     )
     launcher.chmod(0o755)
-    # older installs also had a zenith-shell-setup launcher
+    # older installs also had a vyrn-shell-setup launcher
     (BIN_DIR / f"{SHELL_NAME}-setup").unlink(missing_ok=True)
-    ok(f"Launcher: {launcher.name}  (try: zenith-shell --help)")
+    ok(f"Launcher: {launcher.name}  (try: vyrn-shell --help)")
 
 
 def step_completions() -> None:
@@ -141,7 +141,7 @@ def step_bootstrap(wms: list[str], editable_wms: Collection[str] = ()) -> None:
         label = f"Updating your {wm} config" if is_moving else f"Writing {wm} config"
         env = os.environ.copy()
         env["PYTHONPATH"] = str(INSTALL_DIR)
-        env["ZENITH_BOOTSTRAP_WM"] = wm
+        env["VYRN_BOOTSTRAP_WM"] = wm
         run(
             [
                 VENV_DIR / "bin" / "python",

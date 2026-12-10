@@ -6,7 +6,7 @@ from gi.repository import GLib  # type: ignore
 
 from wm.detect import BACKENDS, bootstrap_wm
 
-SHELL_NAME = "zenith"
+SHELL_NAME = "vyrn"
 USERNAME = pwd.getpwuid(os.getuid()).pw_name
 HOSTNAME = os.uname().nodename
 

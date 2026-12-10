@@ -20,7 +20,7 @@ LOCKSCREEN_BLURRED_IMG_FILE = LOCKSCREEN_RESOURCE_DIR / "lockscreen_blurred.png"
 
 
 def lock_screen():
-    if config.get("system.LOCKSCREEN") == "zenith":
+    if config.get("system.LOCKSCREEN") == "vyrn":
         lock_path = ROOT_DIR / "lock"
 
         if lock_path.exists():
@@ -59,7 +59,7 @@ def _lock_with_external_locker() -> None:
     if not shutil.which(lock_app):
         logger.error(f"'{lock_app}' binary not found.")
         exec_shell_command_async(
-            f"notify-send -a 'Zenith Lock' 'Failed to lock screen' '\"{lock_app}\" not found.'"
+            f"notify-send -a 'VYRN Lock' 'Failed to lock screen' '\"{lock_app}\" not found.'"
         )
         return
 

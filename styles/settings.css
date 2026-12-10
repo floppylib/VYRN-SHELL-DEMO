@@ -270,11 +270,11 @@
   background-color: var(--surface-container-highest);
 }
 
-#zenith-logo {
+#vyrn-logo {
   background-color: var(--primary);
   color: var(--surface);
 }
-.light #zenith-logo {
+.light #vyrn-logo {
   background-color: var(--surface-semi-bright);
   color: var(--on-surface);
 }
