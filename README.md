@@ -26,13 +26,13 @@ For i3, rounded corners, transparency, and compositor effects require **picom v1
 The installer supports Arch-based and Ubuntu/Debian-based distributions.
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/main/installer/install.sh)
+bash <(curl -fsSL https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/rebrand/vyrn/installer/install.sh)
 ```
 
 To inspect the installer first:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/main/installer/install.sh
+curl -fsSLO https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/rebrand/vyrn/installer/install.sh
 less install.sh
 bash install.sh
 ```
@@ -40,7 +40,7 @@ bash install.sh
 Or clone the repository:
 
 ```bash
-git clone https://github.com/floppylib/VYRN-SHELL-DEMO.git ~/.local/share/vyrn-shell
+git clone --branch rebrand/vyrn https://github.com/floppylib/VYRN-SHELL-DEMO.git ~/.local/share/vyrn-shell
 ~/.local/share/vyrn-shell/installer/install.sh
 ```
 

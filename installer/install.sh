@@ -3,6 +3,7 @@
 set -euo pipefail
 
 REPO_URL="${VYRN_REPO:-https://github.com/floppylib/VYRN-SHELL-DEMO.git}"
+REPO_BRANCH="${VYRN_BRANCH:-rebrand/vyrn}"
 INSTALL_DIR="${VYRN_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/vyrn-shell}"
 export VYRN_DIR="$INSTALL_DIR"
 export VYRN_PROG="install.sh"
@@ -119,7 +120,7 @@ if $DRY_RUN; then
     fi
     TMP_CHECKOUT="$(mktemp -d)"
     trap 'rm -rf "$TMP_CHECKOUT"' EXIT
-    git clone --depth=1 --quiet "$REPO_URL" "$TMP_CHECKOUT" || die "git clone failed. Check your connection."
+    git clone --depth=1 --branch "$REPO_BRANCH" --quiet "$REPO_URL" "$TMP_CHECKOUT" || die "git clone failed. Check your connection."
     rc=0
     python3 "$TMP_CHECKOUT/installer/main.py" "$@" || rc=$?
     exit "$rc"
@@ -149,7 +150,7 @@ elif [[ -e "$INSTALL_DIR" ]]; then
 else
     info "Cloning VYRN Shell..."
     mkdir -p "$(dirname "$INSTALL_DIR")"
-    git clone --depth=1 "$REPO_URL" "$INSTALL_DIR" || die "git clone failed. Check your connection."
+    git clone --depth=1 --branch "$REPO_BRANCH" "$REPO_URL" "$INSTALL_DIR" || die "git clone failed. Check your connection."
 fi
 
 [[ -f "$INSTALL_DIR/installer/main.py" ]] || die "installer/main.py not found in $INSTALL_DIR."

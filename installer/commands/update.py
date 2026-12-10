@@ -23,12 +23,12 @@ def cmd_update(args, backend) -> int:
     if not upstream:
         raise InstallError(
             "The checkout has no upstream branch (detached HEAD?). "
-            f"Fix with: git -C {INSTALL_DIR} checkout main"
+            f"Fix with: git -C {INSTALL_DIR} checkout rebrand/vyrn"
         )
     branch = git_out("rev-parse", "--abbrev-ref", "HEAD")
-    if branch != "main" or upstream != "origin/main":
+    if branch != "rebrand/vyrn" or upstream != "origin/rebrand/vyrn":
         raise InstallError(
-            f"Updates only follow origin/main, but this checkout is on '{branch}' "
+            f"Updates only follow origin/rebrand/vyrn, but this checkout is on '{branch}' "
             f"(tracking {upstream}). Nothing was changed."
         )
     suffix = " (dry run)" if args.dry_run else ""

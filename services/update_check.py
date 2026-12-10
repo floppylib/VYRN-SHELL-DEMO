@@ -14,7 +14,7 @@ gi.require_version("GLib", "2.0")
 from gi.repository import GLib  # type: ignore
 
 REMOTE_VERSION_URL = (
-    "https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/main/version.json"
+    "https://raw.githubusercontent.com/floppylib/VYRN-SHELL-DEMO/rebrand/vyrn/version.json"
 )
 FIRST_CHECK_DELAY_SECONDS = 60
 CHECK_INTERVAL_SECONDS = 6 * 60 * 60
